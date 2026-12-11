@@ -1,3 +1,6 @@
+# Enforce a sane default umask (files 644, dirs 755).
+umask 022
+
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
