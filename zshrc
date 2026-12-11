@@ -7,6 +7,11 @@ umask 022
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
+# Fix cache dir permissions: in dev containers it may have been created
+# with umask 000 (before dotfiles were installed), which makes
+# oh-my-zsh's compaudit refuse to load completions.
+[[ -d "$ZSH/cache/completions" ]] && chmod go-w "$ZSH/cache" "$ZSH/cache/completions" 2>/dev/null
+
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
